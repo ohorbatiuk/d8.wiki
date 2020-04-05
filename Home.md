@@ -11,7 +11,7 @@
         }
     ],
     "require": {
-        "chmez/d8": "dev-master",
+        "chmez/d8": "0.8.0.75",
         "composer/installers": "1.4.0",
         "doctrine/annotations": "1.4.*",
         "drupal-composer/drupal-scaffold": "2.5.1",
