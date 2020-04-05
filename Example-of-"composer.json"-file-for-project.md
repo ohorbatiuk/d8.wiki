@@ -1,4 +1,4 @@
-= Example of "composer.json" file for project
+```json
 {
     "type": "project",
     "minimum-stability": "dev",
@@ -49,8 +49,12 @@
             ]
         },
         "enable-patching": true,
+        "patchLevel": {
+            "drupal/core": "-p2"
+        },
         "copy-file": {
             "vendor/sozarch/bootstrap-sass/scss/_variables.scss": "profiles/contrib/d8/themes/custom/d8_theme/sass/"
         }
     }
 }
+```
