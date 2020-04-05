@@ -1,3 +1,4 @@
+# Example of "composer.json" file for project
 ```json
 {
     "type": "project",
