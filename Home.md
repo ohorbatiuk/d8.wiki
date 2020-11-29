@@ -11,10 +11,10 @@
         }
     ],
     "require": {
-        "chmez/d8": "0.8.0.76",
+        "chmez/d8": "0.9.0.89",
         "composer/installers": "1.4.0",
         "doctrine/annotations": "1.4.*",
-        "drupal-composer/drupal-scaffold": "2.5.1",
+        "drupal/core-composer-scaffold": "8.9.9",
         "drush/drush": "~8.0",
         "slowprog/composer-copy-file": "0.2.1",
         "sozarch/bootstrap-sass": "3.3.7"
@@ -24,7 +24,7 @@
     },
     "scripts": {
         "post-install-cmd": [
-            "DrupalComposer\\DrupalScaffold\\Plugin::scaffold",
+            "@composer drupal:scaffold",
             "SlowProg\\CopyFile\\ScriptHandler::copy"
         ],
         "post-update-cmd": [
