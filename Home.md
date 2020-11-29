@@ -13,7 +13,6 @@
     "require": {
         "chmez/d8": "0.9.0.89",
         "composer/installers": "1.4.0",
-        "doctrine/annotations": "1.4.*",
         "drupal/core-composer-scaffold": "8.9.9",
         "drush/drush": "~8.0",
         "slowprog/composer-copy-file": "0.2.1",
