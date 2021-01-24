@@ -11,8 +11,7 @@
         }
     ],
     "require": {
-        "chmez/d8": "0.9.0.89",
-        "drupal/core-composer-scaffold": "8.9.9",
+        "chmez/d8": "0.9.0.91",
         "drush/drush": "~8.0",
         "slowprog/composer-copy-file": "0.2.1",
         "sozarch/bootstrap-sass": "3.3.7"
