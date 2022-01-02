@@ -64,6 +64,15 @@
             "merge-extra-deep": false,
             "merge-scripts": false
         }
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "cweagans/composer-patches": true,
+            "drupal/console-extend-plugin": true,
+            "drupal/core-composer-scaffold": true,
+            "wikimedia/composer-merge-plugin": true
+        }
     }
 }
 ```
