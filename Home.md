@@ -1,17 +1,23 @@
 # Example of "composer.json" file for project
 ```json
 {
+    "name": "chmez/p8",
+    "description": "D8+ project",
     "type": "project",
     "minimum-stability": "dev",
     "prefer-stable": true,
     "repositories": [
         {
             "type": "composer",
+            "url": "https://repo.packagist.org"
+        },
+        {
+            "type": "composer",
             "url": "https://packages.drupal.org/8"
         }
     ],
     "require": {
-        "chmez/d8": "0.9.0.95",
+        "chmez/d8": "0.13.0.126",
         "drush/drush": "~8.0",
         "slowprog/composer-copy-file": "0.2.1",
         "sozarch/bootstrap-sass": "3.3.7",
@@ -21,36 +27,18 @@
         "drupal/console": "~1.0"
     },
     "scripts": {
-        "post-install-cmd": [
-            "@composer drupal:scaffold",
-            "SlowProg\\CopyFile\\ScriptHandler::copy"
-        ],
-        "post-update-cmd": [
-            "SlowProg\\CopyFile\\ScriptHandler::copy"
-        ]
+        "post-install-cmd": [ "@composer drupal:scaffold" ]
     },
     "extra": {
         "installer-paths": {
-            "core": [
-                "drupal/core"
-            ],
-            "modules/contrib/{$name}": [
-                "type:drupal-module"
-            ],
-            "profiles/contrib/{$name}": [
-                "type:drupal-profile"
-            ],
-            "themes/contrib/{$name}": [
-                "type:drupal-theme"
-            ],
-            "sites/all/libraries/{$name}": [
-                "type:drupal-library"
-            ]
+            "core": [ "drupal/core" ],
+            "libraries/{$name}": [ "type:drupal-library" ],
+            "modules/contrib/{$name}": [ "type:drupal-module" ],
+            "profiles/contrib/{$name}": [ "type:drupal-profile" ],
+            "themes/contrib/{$name}": [ "type:drupal-theme" ]
         },
         "enable-patching": true,
-        "patchLevel": {
-            "drupal/core": "-p2"
-        },
+        "patchLevel": { "drupal/core": "-p2" },
         "copy-file": {
             "vendor/sozarch/bootstrap-sass/scss/_variables.scss": "profiles/contrib/d8/themes/custom/d8_theme/sass/"
         },
