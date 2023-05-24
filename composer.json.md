@@ -1,3 +1,4 @@
+```
 {
     "name": "chmez/p8",
     "description": "D8+ project",
@@ -61,3 +62,4 @@
         }
     }
 }
+```
