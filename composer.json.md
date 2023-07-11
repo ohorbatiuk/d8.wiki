@@ -16,17 +16,22 @@
         }
     ],
     "require": {
-        "chmez/d8": "0.13.0.126",
+        "chmez/d8": "0.13.3.149",
         "drush/drush": "~8.0",
-        "slowprog/composer-copy-file": "0.2.1",
-        "sozarch/bootstrap-sass": "3.3.7",
+        "slowprog/composer-copy-file": "0.3.3",
         "wikimedia/composer-merge-plugin": "2.0.1"
     },
     "require-dev": {
         "drupal/console": "~1.0"
     },
     "scripts": {
-        "post-install-cmd": [ "@composer drupal:scaffold" ]
+        "post-install-cmd": [ "@composer drupal:scaffold" ],
+        "post-update-cmd": [
+            "rm -f profiles/contrib/d8/themes/custom/d8_theme/sass/_{progress-bars,variables}.scss",
+            "rm -rf profiles/contrib/d8/themes/custom/d8_theme/sass/bootstrap",
+            "rm -rf profiles/contrib/d8/themes/custom/d8_theme/sass/mixins",
+            "SlowProg\\CopyFile\\ScriptHandler::copy"
+        ]
     },
     "extra": {
         "installer-paths": {
@@ -38,8 +43,8 @@
         },
         "enable-patching": true,
         "patchLevel": { "drupal/core": "-p2" },
-        "copy-file": {
-            "vendor/sozarch/bootstrap-sass/scss/_variables.scss": "profiles/contrib/d8/themes/custom/d8_theme/sass/"
+        "copy-file-dev": {
+            "vendor/twbs/bootstrap-sass/assets/stylesheets/bootstrap/": "profiles/contrib/d8/themes/custom/d8_theme/sass/bootstrap/"
         },
         "merge-plugin": {
             "include": "profiles/contrib/d8/composer.json",
