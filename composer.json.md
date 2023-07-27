@@ -1,28 +1,15 @@
 ```
 {
     "name": "chmez/p8",
-    "description": "D8+ project",
+    "description": "Website based on CMS Drupal and installation profile D8+.",
     "type": "project",
     "minimum-stability": "dev",
     "prefer-stable": true,
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "https://repo.packagist.org"
-        },
-        {
-            "type": "composer",
-            "url": "https://packages.drupal.org/8"
-        }
-    ],
     "require": {
-        "chmez/d8": "0.13.3.149",
-        "drush/drush": "~8.0",
+        "chmez/d8": "0.14.0.152",
+        "drush/drush": "~11.0",
         "slowprog/composer-copy-file": "0.3.3",
         "wikimedia/composer-merge-plugin": "2.0.1"
-    },
-    "require-dev": {
-        "drupal/console": "~1.0"
     },
     "scripts": {
         "post-install-cmd": [ "@composer drupal:scaffold" ],
@@ -65,6 +52,16 @@
             "drupal/core-composer-scaffold": true,
             "wikimedia/composer-merge-plugin": true
         }
-    }
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://repo.packagist.org"
+        },
+        {
+            "type": "composer",
+            "url": "https://packages.drupal.org/8"
+        }
+    ]
 }
 ```
