@@ -1,13 +1,13 @@
 ```
 {
-    "name": "chmez/p8",
+    "name": "lexhouk/p8",
     "description": "Website based on CMS Drupal and installation profile D8+.",
     "type": "project",
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
-        "chmez/d8": "0.14.0.152",
         "drush/drush": "~11.0",
+        "lexhouk/d8": "dev-main",
         "slowprog/composer-copy-file": "0.3.3",
         "wikimedia/composer-merge-plugin": "2.0.1"
     },
