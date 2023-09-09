@@ -21,7 +21,8 @@ services:
     image: "wodby/drupal-php:${PHP_TAG}"
     container_name: "${PROJECT_NAME}_php"
     environment:
-      PHP_SENDMAIL_PATH: /usr/sbin/sendmail -t -i -S mailhog:1025
+      SSMTP_MAILHUB: mailhog:1025
+      PHP_SENDMAIL_PATH: '"/usr/bin/dos2unix -u | /usr/sbin/ssmtp -t -f"'
       PHP_XDEBUG: 1
       PHP_XDEBUG_MODE: debug
       PHP_IDE_CONFIG: serverName=my-ide
