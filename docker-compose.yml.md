@@ -13,9 +13,9 @@ services:
       MYSQL_PASSWORD: $DB_PASSWORD
       MYSQL_WAIT_TIMEOUT: 7200
     ports:
-      - '33060:3306'
+    - "${DB_PORT}:${DB_PORT}"
     volumes:
-      - db_data:/var/lib/mysql
+    - db_data:/var/lib/mysql
 
   php:
     image: "wodby/drupal-php:${PHP_TAG}"
@@ -45,7 +45,6 @@ services:
       NGINX_VHOST_PRESET: $NGINX_VHOST_PRESET
     volumes:
     - ./:/var/www/html:cached
-
     labels:
     - "traefik.http.routers.${PROJECT_NAME}_nginx.rule=Host(`${PROJECT_BASE_URL}`)"
 
@@ -70,9 +69,9 @@ services:
     container_name: "${PROJECT_NAME}_traefik"
     command: --api.insecure=true --providers.docker
     ports:
-    - '80:80'
+    - "${PROJECT_PORT}:${PROJECT_PORT}"
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+    - /var/run/docker.sock:/var/run/docker.sock
 
 volumes:
   db_data:
