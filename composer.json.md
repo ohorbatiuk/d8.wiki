@@ -6,7 +6,7 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
-        "drush/drush": "~11.0",
+        "drush/drush": "~12.0",
         "lexhouk/d8": "dev-main",
         "slowprog/composer-copy-file": "0.3.3",
         "wikimedia/composer-merge-plugin": "2.0.1"
