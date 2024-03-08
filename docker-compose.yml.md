@@ -21,8 +21,8 @@ services:
     image: "wodby/drupal-php:${PHP_TAG}"
     container_name: "${PROJECT_NAME}_php"
     environment:
-      SSMTP_MAILHUB: mailhog:1025
-      PHP_SENDMAIL_PATH: '"/usr/bin/dos2unix -u | /usr/sbin/ssmtp -t -f"'
+      PHP_MAIL_MIXED_LF_AND_CRLF: On
+      PHP_SENDMAIL_PATH: '/bin/busybox sendmail -t -i -S mailhog:25'
       PHP_XDEBUG: 1
       PHP_XDEBUG_MODE: debug
       PHP_IDE_CONFIG: serverName=my-ide
@@ -54,15 +54,6 @@ services:
     labels:
     - "traefik.http.services.${PROJECT_NAME}_mailhog.loadbalancer.server.port=8025"
     - "traefik.http.routers.${PROJECT_NAME}_mailhog.rule=Host(`mailhog.${PROJECT_BASE_URL}`)"
-
-  portainer:
-    image: portainer/portainer
-    container_name: "${PROJECT_NAME}_portainer"
-    command: --no-auth -H unix:///var/run/docker.sock
-    volumes:
-    - /var/run/docker.sock:/var/run/docker.sock
-    labels:
-    - "traefik.http.routers.${PROJECT_NAME}_portainer.rule=Host(`portainer.${PROJECT_BASE_URL}`)"
 
   traefik:
     image: traefik:v2.0
